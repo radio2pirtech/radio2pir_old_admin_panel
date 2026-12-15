@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
@@ -16,6 +17,15 @@ class Store extends Model
     protected $table = 'store';
 
     protected $guarded = ['id'];
+
+    protected $casts = [
+        'is_radio_enabled' => 'boolean',
+    ];
+
+    public function banners(): HasMany
+    {
+        return $this->hasMany(StoreBanner::class, 'store_id')->orderBy('sort_order');
+    }
 
     public function getLogoWithUrlAttribute()
     {

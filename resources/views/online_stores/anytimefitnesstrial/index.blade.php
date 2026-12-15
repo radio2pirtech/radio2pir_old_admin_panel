@@ -1398,6 +1398,9 @@ section div h2 {
 
     <!-- header end -->
     <!-- myCarousel start -->
+    @if(isset($banners) && $banners->count() > 0)
+        @include('partials.home_banner_slider', ['banners' => $banners, 'page' => $page])
+    @else
     <div id="myCarousel" class="carousel slide" data-ride="carousel">
         <!-- Wrapper for slides -->
         <div class="carousel-inner">
@@ -1454,6 +1457,7 @@ section div h2 {
         <span class="sr-only">Next</span>
         </a>
     </div>
+    @endif
     <!-- myCarousel end -->
 
     <!-- body start -->
@@ -1484,6 +1488,7 @@ section div h2 {
         <!-- description end -->
         
         <!-- radio starts -->
+        @if($page->is_radio_enabled && !empty($page->radio_url))
         <div id="Radio" class="wrapper-grey padded show_schedule_main">
             <div class="container">
                 <h2 class="template_main_heading">Personalized Radio for Anytime Fitness</h2>
@@ -1503,6 +1508,7 @@ section div h2 {
                     </div>
             </div>
         </div>
+        @endif
         <!-- radio ends -->
          
         <!-- clientele start -->
@@ -1853,6 +1859,7 @@ section div h2 {
     
     
     <!-- 2nd play button js starts -->
+    @if($page->is_radio_enabled && !empty($page->radio_url))
     <script>
     $(document).ready(function() {
         var audioPlayer = document.getElementById("myAudio");
@@ -1969,6 +1976,7 @@ section div h2 {
         });
     });
     </script>
+    @endif
     <!-- 2nd play button js end -->
     
 <!-- javascript end -->

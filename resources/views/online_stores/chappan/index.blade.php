@@ -1291,6 +1291,9 @@ section div h2 {
 
     <!-- header end -->
     <!-- myCarousel start -->
+    @if(isset($banners) && $banners->count() > 0)
+        @include('partials.home_banner_slider', ['banners' => $banners, 'page' => $page])
+    @else
     <div id="myCarousel" class="carousel slide" data-ride="carousel">
         <!-- Wrapper for slides -->
         <div class="carousel-inner">
@@ -1319,6 +1322,7 @@ section div h2 {
         <span class="sr-only">Next</span>
         </a>
     </div>
+    @endif
     <!-- myCarousel end -->
 
     <!-- body start -->

@@ -142,9 +142,9 @@
 												<!--end::Avatar-->
 												<!--begin::Username-->
 												<div class="d-flex flex-column">
-													<div class="fw-bold d-flex align-items-center fs-5">User XYZ 
-													<span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">Super Admin</span></div>
-													<a href="#" class="fw-semibold text-muted text-hover-primary fs-7">xyz@user.com</a>
+													<div class="fw-bold d-flex align-items-center fs-5">{{ auth()->user()->name ?? 'Admin' }}
+													<span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">{{ optional(auth()->user()->roles)->name ?? 'Admin' }}</span></div>
+													<span class="fw-semibold text-muted fs-7">{{ auth()->user()->email ?? '' }}</span>
 												</div>
 												<!--end::Username-->
 											</div>

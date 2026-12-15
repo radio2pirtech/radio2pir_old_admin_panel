@@ -3,7 +3,7 @@
 	<!--begin::Head-->
 	
 	<head>
-		<title>Admin Panel</title>
+		<title>@yield('title', 'Radio 2 PI R Admin')</title>
 		<meta charset="utf-8" />
 		<meta name="description" content="ABC" />
 		<meta name="keywords" content="ABC" />
@@ -26,6 +26,95 @@
 		<!--begin::Global Stylesheets Bundle(used by all pages)-->
 		<link href="{{ asset('/assets/admin/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
 		<link href="{{ asset('/assets/admin/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
+		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+		<style>
+			:root {
+				--r2pr-red: #E10600;
+				--r2pr-red-hover: #B80000;
+				--r2pr-red-soft: rgba(225, 6, 0, 0.10);
+				--r2pr-red-soft-hover: rgba(225, 6, 0, 0.16);
+				--r2pr-dark: #111111;
+				--r2pr-dark-2: #1A1A1E;
+				--bs-primary: #E10600;
+				--bs-primary-rgb: 225, 6, 0;
+				--kt-primary: #E10600;
+				--kt-primary-active: #B80000;
+				--kt-primary-light: rgba(225, 6, 0, 0.10);
+			}
+
+			/* Sidebar Brand Theme (Charcoal Black + Brand Red) */
+			[data-kt-app-layout="dark-sidebar"] .app-sidebar {
+				background-color: var(--r2pr-dark) !important;
+				border-right: 1px solid rgba(255, 255, 255, 0.06);
+			}
+			[data-kt-app-layout="dark-sidebar"] .app-sidebar .app-sidebar-logo {
+				background: linear-gradient(180deg, #18181c 0%, #111111 100%);
+				border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+			}
+			.app-sidebar-logo img {
+				background: #ffffff;
+				padding: 4px 8px;
+				border-radius: 6px;
+			}
+			[data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active {
+				background-color: var(--r2pr-red) !important;
+				color: #ffffff !important;
+				box-shadow: 0 4px 12px rgba(225, 6, 0, 0.35);
+			}
+			[data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-icon i,
+			[data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link.active .menu-title {
+				color: #ffffff !important;
+			}
+			[data-kt-app-layout="dark-sidebar"] .app-sidebar .menu .menu-item .menu-link:hover:not(.active) {
+				background-color: rgba(255, 255, 255, 0.06) !important;
+				color: #ffffff !important;
+			}
+
+			/* Primary Buttons & Accents */
+			.btn-primary {
+				background-color: var(--r2pr-red) !important;
+				border-color: var(--r2pr-red) !important;
+				color: #ffffff !important;
+			}
+			.btn-primary:hover, .btn-primary:focus, .btn-primary:active {
+				background-color: var(--r2pr-red-hover) !important;
+				border-color: var(--r2pr-red-hover) !important;
+				color: #ffffff !important;
+			}
+			.btn-light-primary {
+				background-color: var(--r2pr-red-soft) !important;
+				color: var(--r2pr-red) !important;
+				border-color: transparent !important;
+			}
+			.btn-light-primary:hover, .btn-light-primary.active, .btn-light-primary:focus {
+				background-color: var(--r2pr-red) !important;
+				color: #ffffff !important;
+			}
+			.text-primary { color: var(--r2pr-red) !important; }
+			.text-hover-primary:hover { color: var(--r2pr-red) !important; }
+			.border-primary { border-color: var(--r2pr-red) !important; }
+			.bg-light-primary { background-color: var(--r2pr-red-soft) !important; }
+			.badge-light-primary {
+				background-color: var(--r2pr-red-soft) !important;
+				color: var(--r2pr-red) !important;
+			}
+
+			/* Form Controls & Switches */
+			.form-control:focus, .form-select:focus {
+				border-color: rgba(225, 6, 0, 0.5) !important;
+				box-shadow: 0 0 0 0.2rem rgba(225, 6, 0, 0.15) !important;
+			}
+			.form-check-input:checked {
+				background-color: var(--r2pr-red) !important;
+				border-color: var(--r2pr-red) !important;
+			}
+
+			/* Cards & Utilities */
+			.hover-elevate-up { transition: transform 0.18s ease, box-shadow 0.18s ease; }
+			.hover-elevate-up:hover { transform: translateY(-2px); box-shadow: 0 0.5rem 1.5rem rgba(17, 17, 17, 0.08) !important; }
+			.store-qr-box img { display: block; width: 64px; height: 64px; }
+			.store-logo { max-height: 45px; max-width: 90px; object-fit: contain; }
+		</style>
 		<!--end::Global Stylesheets Bundle-->
 	</head>
 	<!--end::Head-->
@@ -53,23 +142,21 @@
 									<!--begin::Page title-->
 									<div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
 										<!--begin::Title-->
-										<h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">Default</h1>
+										<h1 class="page-heading d-flex text-dark fw-bold fs-3 flex-column justify-content-center my-0">@yield('page_title', 'Dashboard')</h1>
 										<!--end::Title-->
 										<!--begin::Breadcrumb-->
 										<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
-											<!--begin::Item-->
-											<li class="breadcrumb-item text-muted">
-												<a href="#" class="text-muted text-hover-primary">Home</a>
-											</li>
-											<!--end::Item-->
-											<!--begin::Item-->
-											<li class="breadcrumb-item">
-												<span class="bullet bg-gray-400 w-5px h-2px"></span>
-											</li>
-											<!--end::Item-->
-											<!--begin::Item-->
-											<li class="breadcrumb-item text-muted">Dashboards</li>
-											<!--end::Item-->
+											@hasSection('breadcrumbs')
+												@yield('breadcrumbs')
+											@else
+												<li class="breadcrumb-item text-muted">
+													<a href="{{ route('admin.home') }}" class="text-muted text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet bg-gray-400 w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-dark">Dashboard</li>
+											@endif
 										</ul>
 										<!--end::Breadcrumb-->
 									</div>

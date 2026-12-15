@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\StoreController;
+use App\Http\Controllers\BannerController;
 use App\Models\Store;
 
 /*
@@ -66,4 +67,13 @@ Route::group($admin_slug, function () {
     Route::get('/store/edit/{id}', [StoreController::class, 'edit'])->name('admin.store.edit')->middleware('Role:user');
     Route::post('/store/update', [StoreController::class, 'update'])->name('admin.store.update')->middleware('Role:user');
     Route::get('/store/delete/{id}', [StoreController::class, 'delete'])->name('admin.store.delete')->middleware('Role:user');
+
+    // Banner Route
+    Route::get('/banner', [BannerController::class, 'index'])->name('admin.banner')->middleware('Role:dashboard');
+    Route::get('/banner/add', [BannerController::class, 'add'])->name('admin.banner.add')->middleware('Role:dashboard');
+    Route::post('/banner/insert', [BannerController::class, 'insert'])->name('admin.banner.insert')->middleware('Role:dashboard');
+    Route::get('/banner/edit/{id}', [BannerController::class, 'edit'])->name('admin.banner.edit')->middleware('Role:dashboard');
+    Route::post('/banner/update', [BannerController::class, 'update'])->name('admin.banner.update')->middleware('Role:dashboard');
+    Route::get('/banner/delete/{id}', [BannerController::class, 'delete'])->name('admin.banner.delete')->middleware('Role:dashboard');
+    Route::get('/banner/toggle/{id}', [BannerController::class, 'toggleStatus'])->name('admin.banner.toggle')->middleware('Role:dashboard');
 });
